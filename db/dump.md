@@ -76,7 +76,7 @@ mysql -u root -p < /workspace/test.sql
 
 ```sql
 -- 방법 1: DBA가 직접 오브젝트 생성 후 권한 부여
-CREATE DIRECTORY EXPDUMP_DIR AS '/dump';                       -- DBA 권한 필요
+CREATE DIRECTORY EXPDUMP_DIR AS '/dump';                       -- DBA 권한 필요 (EXPDUMP_DIR은 사용자 지정 이름)
 GRANT READ, WRITE ON DIRECTORY EXPDUMP_DIR TO scott;           -- DBA 권한 필요
 
 -- 방법 2: 사용자에게 디렉토리 생성 권한 부여
@@ -84,7 +84,7 @@ GRANT CREATE ANY DIRECTORY TO scott;                           -- DBA 권한 필
 -- scott 계정으로 접속 후:
 CREATE DIRECTORY EXPDUMP_DIR AS '/dump';
 
--- full 옵션 사용 시 추가 권한
+-- full=y 옵션 사용 시 추가 권한
 GRANT EXP_FULL_DATABASE, IMP_FULL_DATABASE TO scott;
 ```
 
@@ -92,15 +92,16 @@ GRANT EXP_FULL_DATABASE, IMP_FULL_DATABASE TO scott;
 
 ```bash
 # Export
-expdp 계정ID/비번@TNS명 [schemas|tables|full]=계정명 \
-    directory=디렉토리명 dumpfile=파일명.dmp logfile=파일명.log \
-    [network_link=DB_LINK명] [version=버전]
+expdp 계정ID/비번@TNS명 [schemas=계정명 | tables=테이블명 | full=y] \
+    directory=EXPDUMP_DIR dumpfile=파일명.dmp logfile=파일명.log \
+    [network_link=DB_LINK명] [version=버전] [content=metadata_only]
 
 # Import
-impdp 계정ID/비번@TNS명 [schemas|tables|full]=계정명 \
-    directory=디렉토리명 dumpfile=파일명.dmp logfile=파일명.log \
-    [network_link=DB_LINK명] [version=버전]
+impdp 계정ID/비번@TNS명 [schemas=계정명 | tables=테이블명 | full=y] \
+    directory=EXPDUMP_DIR dumpfile=파일명.dmp logfile=파일명.log \
+    [network_link=DB_LINK명] [remap_schema=원본계정:대상계정] [remap_tablespace=원본TS:대상TS]
 ```
+*(참고: `directory=` 옵션에는 OS 경로(`/dump`)가 아닌 1번에서 생성한 디렉토리 오브젝트명(`EXPDUMP_DIR`)을 입력)*
 
 ### 3. exp / imp (전통적인 유틸리티, 디렉토리 오브젝트 불필요)
 
