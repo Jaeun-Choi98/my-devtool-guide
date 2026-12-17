@@ -238,4 +238,26 @@ SELECT tablespace_name, status FROM dba_tablespaces;
 -- 데이터파일 정보 확인
 SELECT tablespace_name, file_name, bytes/1024/1024 AS size_mb
 FROM dba_data_files;
+
+-- 물리적으로 할당된 크기와 실제 적재된 데이터 크기 확인
+SELECT 
+    df.tablespace_name AS "테이블스페이스",
+    df.file_name AS "파일경로",
+    ROUND(df.bytes / 1024 / 1024 / 1024, 2) AS "할당크기_GB",
+    ROUND((df.bytes - NVL(fs.free_bytes, 0)) / 1024 / 1024 / 1024, 2) AS "실제사용량_GB",
+    ROUND(NVL(fs.free_bytes, 0) / 1024 / 1024 / 1024, 2) AS "남은공간_GB",
+    ROUND(((df.bytes - NVL(fs.free_bytes, 0)) / df.bytes) * 100, 2) AS "사용률(%)"
+FROM 
+    dba_data_files df
+LEFT JOIN (
+    SELECT 
+        file_id, 
+        SUM(bytes) AS free_bytes
+    FROM 
+        dba_free_space
+    GROUP BY 
+        file_id
+) fs ON df.file_id = fs.file_id
+ORDER BY 
+    df.tablespace_name, df.file_name;
 ```
