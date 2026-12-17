@@ -99,6 +99,7 @@ binlog_format = ROW
 binlog_expire_logs_seconds = 604800
 max_binlog_size = 600M
 sync_binlog = 1
+general_log = 0
 
 [mysqldump]
 default-character-set = utf8mb4
