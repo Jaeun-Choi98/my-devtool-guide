@@ -118,6 +118,30 @@ WHERE
     p.table_name = 'TOSS_L_UNIT_EVENT'
 ORDER BY 
     p.partition_position;
+
+-- 아래는 티베로용
+SELECT SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') AS "스키마명",
+       p.table_name AS "테이블명",
+       p.partition_name AS "파티션명",
+       p.partition_no AS "순서",
+       pt.partitioning_type AS "파티션방식",
+       pk.column_name AS "파티션기준컬럼",
+       p.bound AS "파티션조건값",
+       p.num_rows AS "행수(통계기준)",
+       ROUND(NVL(s.bytes, 0) / (1024 * 1024), 2) AS "데이터용량(MB)"
+  FROM user_tab_partitions p
+  JOIN user_part_tables pt
+    ON p.table_name = pt.table_name
+  LEFT JOIN user_part_key_columns pk
+    ON p.table_name = pk.name
+   AND pk.object_type = 'TABLE'
+  LEFT JOIN user_segments s
+    ON p.table_name = s.segment_name
+   AND p.partition_name = s.partition_name
+   AND s.segment_type = 'TABLE PARTITION'
+ WHERE p.table_name = 'TCS_L_UNIT_EVENT'
+ ORDER BY p.partition_no;
+
 ```
 
 #### 파티션 생성 및 삭제 
