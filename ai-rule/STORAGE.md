@@ -120,7 +120,7 @@ func NewUserStore(cfg *config.Configuration, db *sql.DB) (UserStore, error) {
 
 ### 연결
 
-- 드라이버는 `github.com/go-sql-driver/mysql`을 쓴다. 폐쇄망에서 빌드한다면 `go mod vendor`로 포함한다.
+- 드라이버는 `github.com/go-sql-driver/mysql`을 쓴다. 
 - DSN은 문자열을 직접 이어 붙이지 않고 `mysql.NewConfig()`와 `FormatDSN()`으로 만든다. 비밀번호의 특수문자로 깨지는 것을 막는다.
 - `PARSETIME`, `TIMEZONE`, `CHARSET`, `TIMEOUT` 값을 DSN에 반영한다.
 - Windows나 최소 구성 컨테이너에는 시간대 정보가 없을 수 있으므로 `main` 패키지에 `import _ "time/tzdata"`를 추가한다.
