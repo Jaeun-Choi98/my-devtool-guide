@@ -36,7 +36,7 @@ internal/
 ├── transport/
 │   ├── http-rest/     # controller, middleware, request, response
 │   └── tcp/
-├── db/                # db-handler(maria, oracle), entity
+├── repository/        # repo(maria, oracle), entity
 ├── infra/cache/       # 인메모리 캐시
 ├── worker/            # 백그라운드 작업
 └── logger/
