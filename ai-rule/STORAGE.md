@@ -20,7 +20,7 @@ Go + Gin 프로젝트에서 데이터를 파일 또는 DB에 저장할 때 따�
 ```
 프로젝트/
 ├── env.ini               # 커밋하지 않음
-├── env.example.ini       # 커밋
+├── example.env.ini       # 커밋
 └── data/
     ├── user.json         # 실행 중 생성, 커밋하지 않음
     ├── <이름>.json
